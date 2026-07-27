@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Selling animated graphics to architects — feasibility</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%230E1014'/%3E%3Cg stroke='%23FF4D3D' stroke-width='1.6'%3E%3Cpath d='M3 12h18M3 7v10M21 7v10'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0E1014;
+  --sheet:#161A21;
+  --line:#2A3039;
+  --line-2:#3C444F;
+  --paper:#E8E6E1;
+  --graphite:#939BA6;
+  --red:#FF4D3D;
+  --amber:#FFC53F;
+  --green:#5FD98A;
+  --cyan:#43D2DA;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --sans:"IBM Plex Sans",system-ui,sans-serif;
+  --disp:"Anton",Impact,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--ink);color:var(--paper);
+  font-family:var(--sans);font-size:16px;line-height:1.62;
+  background-image:
+    repeating-linear-gradient(0deg,rgba(255,255,255,.022) 0 1px,transparent 1px 44px),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.022) 0 1px,transparent 1px 44px);
+  overflow-x:hidden;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+
+/* ---- sheet header strip ---- */
+.strip{
+  border-bottom:1px solid var(--line);
+  font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--graphite);
+}
+.strip .wrap{display:flex;flex-wrap:wrap;gap:6px 26px;padding-top:12px;padding-bottom:12px}
+.strip b{color:var(--paper);font-weight:500}
+
+/* ---- hero ---- */
+.hero{padding:76px 0 52px}
+.hero .wrap{position:relative}
+.eyebrow{
+  font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--red);margin:0 0 22px;
+}
+h1{
+  font-family:var(--disp);font-weight:400;letter-spacing:-.01em;line-height:.94;
+  font-size:clamp(44px,8.4vw,104px);margin:0;text-transform:uppercase;
+}
+h1 .strike{color:var(--graphite);text-decoration:line-through;text-decoration-thickness:5px;text-decoration-color:var(--red)}
+.hero-row{display:flex;flex-wrap:wrap;align-items:center;gap:30px 52px;margin-top:30px}
+.thesis{
+  max-width:58ch;margin:0;flex:1 1 480px;font-size:clamp(17px,2.1vw,20px);color:var(--paper);
+}
+.thesis span{color:var(--graphite)}
+
+/* ---- stamp (signature element) ---- */
+.stamp{
+  flex:none;transform:rotate(-7deg);
+  border:3px double var(--red);padding:14px 20px 12px;text-align:center;
+  background:rgba(255,77,61,.05);
+  animation:thud .5s cubic-bezier(.2,1.4,.4,1) .35s both;
+}
+.stamp .v{font-family:var(--disp);font-size:30px;line-height:.9;color:var(--red);text-transform:uppercase}
+.stamp .s{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;color:var(--red);opacity:.85;margin-top:7px;text-transform:uppercase}
+@keyframes thud{from{opacity:0;transform:rotate(-22deg) scale(1.9)}to{opacity:1;transform:rotate(-7deg) scale(1)}}
+
+/* ---- dimension callouts ---- */
+.dims{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:60px 0 0;border-top:1px solid var(--line)}
+.dim{padding:26px 18px 22px;border-right:1px solid var(--line);position:relative}
+.dim:last-child{border-right:0}
+.dim .n{font-family:var(--disp);font-size:clamp(26px,3.6vw,40px);line-height:1;display:block}
+.dim .lab{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--graphite);margin-top:12px;display:block}
+.dim::before{
+  content:"";position:absolute;left:18px;right:18px;top:0;height:1px;background:var(--red);
+  transform-origin:left;animation:draw .7s ease-out .2s both;
+}
+.dim::after{content:"";position:absolute;left:18px;top:-4px;width:1px;height:9px;background:var(--red)}
+@keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* ---- sections ---- */
+section{border-top:1px solid var(--line);padding:56px 0}
+.shead{display:flex;align-items:baseline;gap:16px;margin:0 0 8px;flex-wrap:wrap}
+.sk{
+  font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--ink);
+  background:var(--paper);padding:3px 8px;text-transform:uppercase;flex:none;
+}
+h2{
+  font-family:var(--disp);font-weight:400;text-transform:uppercase;letter-spacing:0;
+  font-size:clamp(25px,4vw,42px);line-height:1.02;margin:0;
+}
+.lede{max-width:66ch;color:var(--graphite);margin:14px 0 30px}
+.lede strong{color:var(--paper);font-weight:600}
+p{max-width:70ch}
+
+/* ---- data rows ---- */
+.rows{border-top:1px solid var(--line);margin-top:8px}
+.row{
+  display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr) minmax(0,1.5fr);
+  gap:8px 24px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline;
+}
+.row .k{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--graphite)}
+.row .v{font-family:var(--disp);font-size:22px;line-height:1.1}
+.row .c{color:var(--graphite);font-size:15px}
+.row .v.red{color:var(--red)}
+.row .v.green{color:var(--green)}
+
+/* ---- callout box ---- */
+.note{
+  border-left:3px solid var(--red);background:var(--sheet);padding:18px 22px;margin:30px 0 0;
+  max-width:72ch;
+}
+.note .t{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin-bottom:8px}
+.note p{margin:0;max-width:none}
+
+/* ---- layer options ---- */
+.layers{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:10px}
+.layer{background:var(--ink);padding:24px 24px 26px;display:grid;grid-template-columns:auto 1fr;gap:0 18px;align-items:start}
+.swatch{width:14px;height:14px;margin-top:6px;flex:none}
+.layer h3{font-family:var(--disp);font-weight:400;text-transform:uppercase;font-size:22px;margin:0;line-height:1.1}
+.layer .tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;margin:9px 0 10px;display:block}
+.layer p{margin:0;color:var(--graphite);font-size:15.5px;max-width:64ch}
+.layer p + p{margin-top:9px}
+.layer .why{color:var(--paper)}
+.l-red .tag{color:var(--red)} .l-red .swatch{background:var(--red)}
+.l-amber .tag{color:var(--amber)} .l-amber .swatch{background:var(--amber)}
+.l-green .tag{color:var(--green)} .l-green .swatch{background:var(--green)}
+.l-cyan .tag{color:var(--cyan)} .l-cyan .swatch{background:var(--cyan)}
+
+/* ---- plan / steps ---- */
+.steps{border-top:1px solid var(--line);margin-top:10px}
+.step{display:grid;grid-template-columns:104px 1fr;gap:0 24px;padding:20px 0;border-bottom:1px solid var(--line)}
+.step .d{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);padding-top:4px}
+.step h4{font-family:var(--sans);font-weight:600;font-size:17px;margin:0 0 6px}
+.step p{margin:0;color:var(--graphite);font-size:15.5px}
+.gate{
+  border:1px solid var(--green);padding:24px;margin-top:34px;background:rgba(95,217,138,.05);
+}
+.gate .t{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--green);margin-bottom:10px}
+.gate p{margin:0 0 10px;max-width:70ch}
+.gate p:last-child{margin-bottom:0}
+.gate b{font-family:var(--disp);font-weight:400;font-size:20px;letter-spacing:.01em}
+
+/* ---- title block ---- */
+.titleblock{border-top:2px solid var(--paper);margin-top:0}
+.tb{display:grid;grid-template-columns:repeat(4,1fr);border-left:1px solid var(--line)}
+.tb div{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 16px}
+.tb .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--graphite);display:block;margin-bottom:5px}
+.tb .v{font-family:var(--mono);font-size:13px;color:var(--paper)}
+
+/* ---- sources ---- */
+.src{padding:38px 0 64px;font-family:var(--mono);font-size:11.5px;line-height:1.9;color:var(--graphite)}
+.src h5{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--paper);margin:0 0 12px;font-weight:500}
+.src a{color:var(--graphite);text-decoration:none;border-bottom:1px solid var(--line-2)}
+.src a:hover,.src a:focus{color:var(--paper);border-bottom-color:var(--red)}
+.src li{margin-bottom:3px}
+.src ol{padding-left:20px;margin:0}
+
+a:focus-visible,.stamp:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+
+@media (max-width:880px){
+  .dims{grid-template-columns:repeat(2,1fr)}
+  .dim:nth-child(2){border-right:0}
+  .dim:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .row{grid-template-columns:1fr;gap:4px}
+  .row .v{font-size:26px}
+  .tb{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:720px){
+  .stamp{transform:rotate(-3deg)}
+  @keyframes thud{from{opacity:0;transform:rotate(-14deg) scale(1.5)}to{opacity:1;transform:rotate(-3deg) scale(1)}}
+  .hero{padding:44px 0 40px}
+  .step{grid-template-columns:1fr;gap:6px}
+  .layer{grid-template-columns:1fr}
+  .swatch{margin:0 0 12px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<div class="strip"><div class="wrap">
+  <span>Project <b>ArchViz service — feasibility</b></span>
+  <span>Issued for <b>decision</b></span>
+  <span>Date <b>27 Jul 2026</b></span>
+  <span>Trigger <b>Pascal Editor post</b></span>
+</div></div>
+
+<header class="hero"><div class="wrap">
+  <p class="eyebrow">The question — build an engine, make animated graphics, sell to architects</p>
+  <h1>The service is real.<br><span class="strike">The engine</span> is not<br>the thing to build.</h1>
+  <div class="hero-row">
+    <p class="thesis">There is money in animated architectural graphics. There is none in the part you were about to build — the render-to-video engine is already a $9 product with 18,000 users. <span>The scarce thing is the client list, not the compute.</span></p>
+
+    <div class="stamp" role="img" aria-label="Verdict: conditional go, subject to a demand test">
+      <div class="v">Conditional<br>go</div>
+      <div class="s">Test demand first · build nothing</div>
+    </div>
+  </div>
+
+  <div class="dims">
+    <div class="dim"><span class="n">$9–15</span><span class="lab">Incumbent price per finished property video</span></div>
+    <div class="dim"><span class="n">19,000+</span><span class="lab">US architecture firms · 74% under 10 staff</span></div>
+    <div class="dim"><span class="n">$0.15</span><span class="lab">Our cost per second of AI video, 720p</span></div>
+    <div class="dim"><span class="n">$25</span><span class="lab">Cost to answer this properly, in 10 days</span></div>
+  </div>
+</div></header>
+
+<section><div class="wrap">
+  <div class="shead"><span class="sk">A-101</span><h2>The post is bait. The tool is real.</h2></div>
+  <p class="lede">Pascal Editor exists and is genuinely impressive — <strong>18,081 stars, 2,479 forks, MIT licence, last commit three days ago</strong>. But watch the 99 seconds of video: every frame is a white clay massing model. No materials, no lighting, no photorealism, no output file.</p>
+
+  <div class="rows">
+    <div class="row"><span class="k">What the video shows</span><span class="v">Geometry</span><span class="c">Walls, slabs, levels, zones. You can stack and explode floors. It is SketchUp in a browser tab, at an early stage.</span></div>
+    <div class="row"><span class="k">What it does not do</span><span class="v red">Render</span><span class="c">There is no rendering engine in it. It cannot produce the picture you would sell. It is the input, not the product.</span></div>
+    <div class="row"><span class="k">"Firms pay $50K+ per seat"</span><span class="v red">Off by 15×</span><span class="c">Revit lists at $2,915/yr per user. The full AEC Collection is $3,375–$3,795/yr. Nobody pays $50,000 a seat.</span></div>
+    <div class="row"><span class="k">Why that matters</span><span class="v">Premise</span><span class="c">The post sells a fake price gap. Do not build a business on a number that is wrong by an order of magnitude.</span></div>
+  </div>
+
+  <div class="note">
+    <div class="t">Keep this bit</div>
+    <p>18,000 stars in nine months is a real signal that architects want lighter, browser-based tools. That signal is worth acting on. The specific claim in the post is not.</p>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="shead"><span class="sk">A-102</span><h2>The price ladder already collapsed</h2></div>
+  <p class="lede">This market did not wait for us. Between 2024 and now, the middle of it was hollowed out — the top still charges studio money, the bottom went to near-zero, and there is very little left between them.</p>
+
+  <div class="rows">
+    <div class="row"><span class="k">Studio · per still image</span><span class="v">$2,000–8,000</span><span class="c">Named studios, major cities, slow turnaround. Relationship business.</span></div>
+    <div class="row"><span class="k">Freelancer · per still image</span><span class="v">$300–1,200</span><span class="c">Upwork-grade supply. Eastern Europe and Asia bill $30–80/hr against $100–200/hr in the US and Western Europe.</span></div>
+    <div class="row"><span class="k">India studio · per exterior view</span><span class="v">₹8,000–15,000</span><span class="c">Roughly $95–180. This is the floor we would be competing at, and thousands of people are already standing on it.</span></div>
+    <div class="row"><span class="k">Animation · per finished minute</span><span class="v">$1,500–12,000</span><span class="c">Walkthroughs run $50–200 per second. This is the only line item with real money in it.</span></div>
+    <div class="row"><span class="k">AI platforms</span><span class="v red">From $0.04</span><span class="c">MyArchitectAI: $29/mo unlimited. Veras Ultra: $199/mo. 44% of architects already use AI for concept images.</span></div>
+  </div>
+
+  <div class="note">
+    <div class="t">Read the table this way</div>
+    <p>Stills are dead as a product — the machines took that price to four cents. Motion is where value still sits, because $50–200 per second has not fallen yet. That part of your instinct was right.</p>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="shead"><span class="sk">A-103</span><h2>Someone already shipped your exact idea</h2></div>
+  <p class="lede">"Upload a render, get an animated clip" is not an opening. It is a category with funded incumbents, and the price is already at the bottom.</p>
+
+  <div class="rows">
+    <div class="row"><span class="k">Reel-E</span><span class="v red">$9–15/video</span><span class="c">Renders and photos to a cinematic clip in two minutes. 18,000+ users across 30+ countries, and their own site lists architects and developers as customers.</span></div>
+    <div class="row"><span class="k">Rendore</span><span class="v">Camera presets</span><span class="c">Single render to a walkthrough animation, sized for reels and property portals.</span></div>
+    <div class="row"><span class="k">VisioMake</span><span class="v">Hero clips</span><span class="c">Stills to short clips with camera-move presets for websites, reels and pitch decks.</span></div>
+    <div class="row"><span class="k">MeltFlex</span><span class="v">4–10s clips</span><span class="c">Upload development renders, generate per-unit walkthroughs and flyovers.</span></div>
+  </div>
+
+  <div class="note">
+    <div class="t">The consequence</div>
+    <p>If we build the engine, we launch as the fifth product in a category where the leader charges nine dollars and has a five-figure user base. We would be paying to build the commodity and then bringing it to a knife fight on price.</p>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="shead"><span class="sk">A-104</span><h2>The BEAST server does not exist</h2></div>
+  <p class="lede">This needs saying plainly, because the whole plan rested on it. <strong>There is no render machine.</strong> The box we work on has 6 vCPUs, 14 GB of RAM, no GPU at all, hangs roughly daily, and is mid-migration to new hardware.</p>
+
+  <div class="rows">
+    <div class="row"><span class="k">The dual-GPU rig</span><span class="v red">Not bought</span><span class="c">RTX PRO 6000 + RTX 5090 is still a build plan sitting at the buy-checklist stage. Nothing has been ordered.</span></div>
+    <div class="row"><span class="k">When it is built</span><span class="v">~1.4 kW</span><span class="c">One machine is one render queue. It does not scale on a deadline, and a client's deadline is the only thing that matters in this business.</span></div>
+    <div class="row"><span class="k">Renting the same work</span><span class="v green">$0.15/sec</span><span class="c">Seedance 2.0 on BytePlus: $0.76 per 5-second 720p clip, $1.87 at 1080p. A 30-second reel costs about $4.50 in compute, with retries maybe $15.</span></div>
+    <div class="row"><span class="k">The right call</span><span class="v green">Rent</span><span class="c">Own the pipeline and the customer. Rent every watt. Capex here buys nothing a credit card cannot buy per-second.</span></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="shead"><span class="sk">A-105</span><h2>Architects are the weakest buyer in the chain</h2></div>
+  <p class="lede">You picked the customer who is closest to the work but furthest from the marketing budget. The numbers on this are not encouraging, and you should see them before we spend anything.</p>
+
+  <div class="rows">
+    <div class="row"><span class="k">Firm count · US</span><span class="v">19,000+</span><span class="c">Sounds like a big market. It is a big list of very small businesses.</span></div>
+    <div class="row"><span class="k">Firm size</span><span class="v">74% under 10</span><span class="c">28% are sole practitioners, 32% have two to four people. No marketing budget, no procurement, one decision-maker who is also drawing.</span></div>
+    <div class="row"><span class="k">Small-firm billings 2015–2023</span><span class="v red">Fell by half</span><span class="c">While large firms grew their share by 40%. The end of the market you would sell to is the end that shrank.</span></div>
+    <div class="row"><span class="k">AIA billings index, Jun 2026</span><span class="v red">Still weak</span><span class="c">Billings remain weak sector-wide right now. This is a bad quarter to ask small firms for new spend.</span></div>
+  </div>
+
+  <div class="note">
+    <div class="t">Who does have the money</div>
+    <p>In this chain the person who pays for marketing visuals is the developer, the agent, or the studio that already has them as a client. The architect mostly buys visuals for competitions and planning approvals — which turns out to be the one moment they will pay properly. See A-106, layer 4.</p>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="shead"><span class="sk">A-106</span><h2>Four ways in. Two are dead.</h2></div>
+  <p class="lede">Colour-coded the way CAD layers are: red is off, amber is weak, green and cyan are the two worth testing. Everything below is a hypothesis until the A-107 test says otherwise.</p>
+
+  <div class="layers">
+    <div class="layer l-red">
+      <span class="swatch"></span>
+      <div>
+        <h3>Generic AI reel tool for architects</h3>
+        <span class="tag">Layer 1 · Red · Do not build</span>
+        <p>A self-serve tool where anyone uploads a render and gets a clip.</p>
+        <p class="why">Dead on arrival. Reel-E does this at $9–15 with 18,000 users, and three others do it too. We would arrive fifth, late, and undercut.</p>
+      </div>
+    </div>
+    <div class="layer l-amber">
+      <span class="swatch"></span>
+      <div>
+        <h3>Direct-to-small-firm animation service</h3>
+        <span class="tag">Layer 2 · Amber · Weak</span>
+        <p>Cold outreach to the 19,000 firms, selling animation as a done-for-you service.</p>
+        <p class="why">This is literally what you described, and it is the hardest version. Poorest buyer, weak billings, long sales cycle, and we have no archviz portfolio and no architecture network to open doors with.</p>
+      </div>
+    </div>
+    <div class="layer l-green">
+      <span class="swatch"></span>
+      <div>
+        <h3>White-label overflow for archviz studios</h3>
+        <span class="tag">Layer 3 · Green · Best fit</span>
+        <p>Sell to the studios, not the architects. They already have paying clients and hard deadlines; complex animation takes them 7–14 days and eats their capacity.</p>
+        <p class="why">This is your "they sell it to their clients" model moved one rung up the chain. The target list is hundreds of studios, not 19,000 sole traders. They buy at B2B rates, they buy repeatedly, and they can judge quality in ten seconds — which suits us, because our production is good and our sales are not.</p>
+      </div>
+    </div>
+    <div class="layer l-cyan">
+      <span class="swatch"></span>
+      <div>
+        <h3>Competition and planning-approval packages</h3>
+        <span class="tag">Layer 4 · Cyan · Premium, lumpy</span>
+        <p>The one moment an architect opens the wallet: bidding for a job, or facing a planning committee.</p>
+        <p class="why">The stakes justify the spend — they are chasing a fee worth many times the visual, on a fixed deadline. Premium pricing is defensible here. The catch is that demand is lumpy and unpredictable, so it works as a high-margin add-on, not as the base of a business.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="note">
+    <div class="t">The thing AI cannot do here — and our actual moat</div>
+    <p>AI video invents geometry. Documented failure modes in this exact use case are staircases that lead nowhere and windows sliding over columns. An architect cannot show a client a building that is not their building, which is why these tools stay stuck at mood-board work. The sellable promise is not "AI makes your building" — it is <strong>"your approved render, moved, with nothing invented, checked by a human before it reaches you."</strong> That human check is the product. It is also the only part a $9 tool cannot copy.</p>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="shead"><span class="sk">A-107</span><h2>The 10-day test — $25, no hardware</h2></div>
+  <p class="lede">Every number above says production is solved and distribution is unknown. So we test the unknown first, and we build nothing until it answers. This is the whole plan.</p>
+
+  <div class="steps">
+    <div class="step"><span class="d">Day 1–2</span><div>
+      <h4>Make six spec clips from other people's published renders</h4>
+      <p>Three from small firms, three from archviz studios. Take a render they published, animate it into a 10–15 second clip with a controlled camera move and zero invented geometry. Cost: about $25 of API credit, or near zero on the Veo/Flow accounts already running.</p>
+    </div></div>
+    <div class="step"><span class="d">Day 3</span><div>
+      <h4>One page, six clips, no pricing</h4>
+      <p>A single proof page: the six clips, before-and-after, and one line — send a render, get a clip back in 24 hours. No price list, no plans, no signup. The page exists to make the email credible, nothing else.</p>
+    </div></div>
+    <div class="step"><span class="d">Day 4–8</span><div>
+      <h4>Send 40 studios and 40 firms their own render, animated</h4>
+      <p>Not a pitch. Their picture, moving, unasked, with one paragraph and a link. Split evenly so we learn which buyer replies — that split is the actual experiment, because A-105 says the studios should win and I want that tested, not assumed.</p>
+    </div></div>
+    <div class="step"><span class="d">Day 9–10</span><div>
+      <h4>Count replies and stop</h4>
+      <p>No follow-ups, no second sequence, no scope creep. Just the count, split by buyer type.</p>
+    </div></div>
+  </div>
+
+  <div class="gate">
+    <div class="t">The gate — decide on this, not on a feeling</div>
+    <p><b>6+ replies, or 2+ asking what we charge → build it.</b> Then and only then: a three-step intake (upload render, pick a camera move, delivery in 24 hours) with a human checking every clip before it goes out. Still no GPU purchase — rent the compute until volume justifies otherwise.</p>
+    <p><b>0–1 replies → drop it.</b> Walk away having spent $25 and a weekend, and do not let this come back as a hardware purchase.</p>
+  </div>
+
+  <div class="note">
+    <div class="t">Why this order</div>
+    <p>We can already produce the video. We have never sold anything to an architect. Building the engine first would spend real money to get better at the part that is already solved, and would tell us nothing about the part that decides whether this works.</p>
+  </div>
+</div></section>
+
+<div class="titleblock"><div class="wrap"><div class="tb">
+  <div><span class="k">Sheet</span><span class="v">SK-01 · Feasibility</span></div>
+  <div><span class="k">Revision</span><span class="v">1 — 27 Jul 2026</span></div>
+  <div><span class="k">Status</span><span class="v">Decision pending</span></div>
+  <div><span class="k">Spend to date</span><span class="v">$0.00</span></div>
+</div></div></div>
+
+<div class="src"><div class="wrap">
+  <h5>Sources — every number above</h5>
+  <ol>
+    <li>Pascal Editor repo stats — <a href="https://github.com/pascalorg/editor">github.com/pascalorg/editor</a> (GitHub API, pulled 27 Jul 2026)</li>
+    <li>Revit and AEC Collection list pricing — <a href="https://www.myarchitectai.com/blog/revit-pricing">myarchitectai.com/blog/revit-pricing</a>, <a href="https://digitalicence.com/aec-collection-usa-pricing-2026/">digitalicence.com</a></li>
+    <li>Rendering price bands, studio vs freelance vs AI — <a href="https://www.fenestra.app/solutions/architectural-rendering-pricing-comparison-2026">fenestra.app</a>, <a href="https://notrianglestudio.com/blog/cost-of-renderings/">notrianglestudio.com</a>, <a href="https://render3dquick.com/blog/how-much-does-3d-rendering-cost">render3dquick.com</a></li>
+    <li>India per-view rates — <a href="https://peninsularartworks.com/blogs/3d-architectural-rendering-cost-in-india-2026-pricing-guide">peninsularartworks.com</a></li>
+    <li>Animation per-minute and per-second rates — <a href="https://omegarender.com/3d-rendering-cost">omegarender.com/3d-rendering-cost</a></li>
+    <li>AI tool pricing and 44% adoption (Chaos State of ArchViz) — <a href="https://blog.chaos.com/best-ai-rendering-tools-for-architects-compared">blog.chaos.com</a>, <a href="https://www.myarchitectai.com/pricing">myarchitectai.com/pricing</a></li>
+    <li>Reel-E pricing, user count, customer types — <a href="https://www.reel-e.ai/property-video-creator">reel-e.ai/property-video-creator</a></li>
+    <li>Competing render-to-video services — <a href="https://www.rendore.com/architectural-animation">rendore.com</a>, <a href="https://visiomake.com/en/blog/ai-architecture-walkthrough-video-from-still-renders-2026">visiomake.com</a>, <a href="https://www.meltflexai.com/blog/best-ai-video-generators-real-estate">meltflexai.com</a></li>
+    <li>Geometry hallucination failure modes — <a href="https://www.kunstplaza.de/en/architecture/3d-architectural-visualization/">kunstplaza.de</a>, <a href="https://www.transparenthouse.com/post/ai-for-architectural-visualization">transparenthouse.com</a></li>
+    <li>Firm counts, firm sizes, small-firm billings — <a href="https://www.aia.org/aia-architect/article/latest-insights-2024-firm-survey-report">AIA 2024 Firm Survey</a>, <a href="https://www.architectmagazine.com/practice/small-firms-are-carrying-architecture-and-feeling-the-squeeze/">Architect Magazine</a></li>
+    <li>Billings still weak, June 2026 — <a href="https://www.aia.org/resource-center/abi-june-2026-billings-remain-weak-architecture-firms">AIA ABI June 2026</a></li>
+    <li>Studio animation turnaround 7–14 days — <a href="https://archicgi.com/cgi-services/3d-architectural-rendering-outsourcing-10-step-guide/">archicgi.com</a></li>
+    <li>Seedance 2.0 per-clip cost — BytePlus ModelArk published rates, verified in our own pricing work</li>
+    <li>Hardware facts — read directly off this machine and the workstation build plan, 27 Jul 2026</li>
+  </ol>
+</div></div>
+
+</body>
+</html>
